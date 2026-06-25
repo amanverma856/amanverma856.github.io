@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Aman Kumar Verma — Data Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0d0f14;
+  --bg2:#13151c;
+  --bg3:#1a1d26;
+  --border:#252836;
+  --text:#e8eaf0;
+  --text2:#8b90a0;
+  --text3:#555a6e;
+  --blue:#4f8ef7;
+  --blue-dim:#1a2d52;
+  --green:#3dd68c;
+  --green-dim:#0f2e1e;
+  --amber:#f5a623;
+  --amber-dim:#2e1f08;
+  --purple:#a78bfa;
+  --purple-dim:#1e1535;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;font-size:15px}
+a{color:inherit;text-decoration:none}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(13,15,20,0.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 2rem;height:56px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--blue);letter-spacing:0.05em}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{font-size:13px;color:var(--text2);transition:color 0.2s}
+.nav-links a:hover{color:var(--text)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:6rem 2rem 4rem;max-width:900px;margin:0 auto}
+.hero-eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--green);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:1.5rem;display:flex;align-items:center;gap:8px}
+.hero-eyebrow::before{content:'';width:32px;height:1px;background:var(--green)}
+.hero-name{font-size:clamp(2.5rem,6vw,4.5rem);font-weight:700;line-height:1.05;letter-spacing:-0.03em;margin-bottom:0.5rem}
+.hero-name span{color:var(--blue)}
+.hero-title{font-size:clamp(1rem,2.5vw,1.4rem);color:var(--text2);font-weight:400;margin-bottom:2rem}
+.hero-desc{font-size:15px;color:var(--text2);max-width:540px;line-height:1.8;margin-bottom:2.5rem}
+.hero-stats{display:flex;gap:2.5rem;margin-bottom:2.5rem;flex-wrap:wrap}
+.stat{display:flex;flex-direction:column}
+.stat-num{font-size:1.8rem;font-weight:700;color:var(--text);line-height:1}
+.stat-label{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:0.08em;margin-top:4px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn-primary{background:var(--blue);color:#fff;padding:10px 24px;border-radius:8px;font-size:14px;font-weight:500;transition:opacity 0.2s}
+.btn-primary:hover{opacity:0.85}
+.btn-secondary{background:transparent;color:var(--text);padding:10px 24px;border-radius:8px;font-size:14px;font-weight:500;border:1px solid var(--border);transition:border-color 0.2s}
+.btn-secondary:hover{border-color:var(--text2)}
+
+/* SECTIONS */
+section{padding:5rem 2rem;max-width:900px;margin:0 auto}
+.section-label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--blue);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.75rem}
+.section-title{font-size:2rem;font-weight:700;letter-spacing:-0.02em;margin-bottom:0.5rem}
+.section-sub{color:var(--text2);font-size:15px;margin-bottom:3rem}
+.divider{width:100%;height:1px;background:var(--border);max-width:900px;margin:0 auto}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.skill-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:1.25rem 1.5rem;transition:border-color 0.2s}
+.skill-card:hover{border-color:var(--blue)}
+.skill-card-title{font-size:12px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:1rem}
+.skill-tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12px;padding:3px 10px;border-radius:99px;font-weight:500}
+.tag-blue{background:var(--blue-dim);color:var(--blue)}
+.tag-green{background:var(--green-dim);color:var(--green)}
+.tag-amber{background:var(--amber-dim);color:var(--amber)}
+.tag-purple{background:var(--purple-dim);color:var(--purple)}
+
+/* EXPERIENCE */
+.exp-list{display:flex;flex-direction:column;gap:1.5rem}
+.exp-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:1.5rem;border-left:3px solid var(--blue)}
+.exp-header{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:0.5rem}
+.exp-role{font-size:16px;font-weight:600}
+.exp-date{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text3)}
+.exp-company{font-size:13px;color:var(--blue);margin-bottom:1rem}
+.exp-bullets{list-style:none;display:flex;flex-direction:column;gap:6px}
+.exp-bullets li{font-size:14px;color:var(--text2);padding-left:1rem;position:relative;line-height:1.6}
+.exp-bullets li::before{content:'→';position:absolute;left:0;color:var(--blue);font-size:12px;top:2px}
+
+/* PROJECTS */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
+.project-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:1.5rem;display:flex;flex-direction:column;gap:0.75rem;transition:border-color 0.2s;cursor:pointer}
+.project-card:hover{border-color:var(--blue)}
+.project-header{display:flex;justify-content:space-between;align-items:center}
+.project-icon{font-size:1.5rem}
+.project-link{font-size:12px;color:var(--blue);display:flex;align-items:center;gap:4px}
+.project-title{font-size:15px;font-weight:600}
+.project-desc{font-size:13px;color:var(--text2);line-height:1.6}
+.project-tags{display:flex;flex-wrap:wrap;gap:5px}
+
+/* CERTS */
+.certs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem}
+.cert-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:1.25rem 1.5rem;display:flex;align-items:center;gap:1rem}
+.cert-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.cert-name{font-size:14px;font-weight:600;line-height:1.3}
+.cert-issuer{font-size:12px;color:var(--text3);margin-top:2px}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+.contact-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:1.25rem 1.5rem;display:flex;align-items:center;gap:12px;transition:border-color 0.2s}
+.contact-card:hover{border-color:var(--blue)}
+.contact-icon{font-size:1.3rem}
+.contact-label{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:0.06em}
+.contact-val{font-size:14px;color:var(--text);margin-top:2px}
+
+/* FOOTER */
+footer{text-align:center;padding:2rem;font-size:13px;color:var(--text3);border-top:1px solid var(--border)}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.hero>*{animation:fadeUp 0.6s ease both}
+.hero>*:nth-child(1){animation-delay:0.1s}
+.hero>*:nth-child(2){animation-delay:0.2s}
+.hero>*:nth-child(3){animation-delay:0.3s}
+.hero>*:nth-child(4){animation-delay:0.4s}
+.hero>*:nth-child(5){animation-delay:0.5s}
+.hero>*:nth-child(6){animation-delay:0.6s}
+.hero>*:nth-child(7){animation-delay:0.7s}
+
+/* MOBILE */
+@media(max-width:600px){
+  .nav-links{display:none}
+  .hero{padding:5rem 1.25rem 3rem}
+  section{padding:3rem 1.25rem}
+  .hero-stats{gap:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">aman.verma</span>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="about">
+  <div class="hero-eyebrow">Available for opportunities</div>
+  <h1 class="hero-name">Aman Kumar<br><span>Verma</span></h1>
+  <p class="hero-title">Microsoft Certified Power BI Data Analyst · BI & MIS Specialist</p>
+  <p class="hero-desc">I turn raw business data into clear, actionable dashboards that help stakeholders make faster decisions. Specialized in Power BI, DAX, SQL, and ERP-integrated reporting — with a software engineering foundation that lets me bridge data and product teams.</p>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num">99K+</span><span class="stat-label">Orders Analyzed</span></div>
+    <div class="stat"><span class="stat-num">$16M</span><span class="stat-label">Revenue Tracked</span></div>
+    <div class="stat"><span class="stat-num">28</span><span class="stat-label">Countries Covered</span></div>
+    <div class="stat"><span class="stat-num">2</span><span class="stat-label">Microsoft Certs</span></div>
+  </div>
+  <div class="hero-btns">
+    <a href="mailto:akverma25381@gmail.com" class="btn-primary">Get in touch</a>
+    <a href="https://github.com/amanverma856" target="_blank" class="btn-secondary">GitHub ↗</a>
+    <a href="https://www.linkedin.com/in/aman-kumar-verma-b94538257" target="_blank" class="btn-secondary">LinkedIn ↗</a>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">What I work with</div>
+  <h2 class="section-title">Technical Skills</h2>
+  <p class="section-sub">Full-stack analytics capability — from raw data to production dashboards.</p>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-card-title">Analytics & BI</div>
+      <div class="skill-tags">
+        <span class="tag tag-blue">Power BI</span>
+        <span class="tag tag-blue">DAX</span>
+        <span class="tag tag-blue">Power Query</span>
+        <span class="tag tag-blue">Tableau</span>
+        <span class="tag tag-blue">Data Modeling</span>
+        <span class="tag tag-blue">Star Schema</span>
+        <span class="tag tag-blue">KPI Design</span>
+        <span class="tag tag-blue">ETL Pipelines</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-title">Languages & Libraries</div>
+      <div class="skill-tags">
+        <span class="tag tag-green">SQL</span>
+        <span class="tag tag-green">Python</span>
+        <span class="tag tag-green">Pandas</span>
+        <span class="tag tag-green">Java</span>
+        <span class="tag tag-green">JavaScript</span>
+        <span class="tag tag-green">React.js</span>
+        <span class="tag tag-green">Node.js</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-title">Tools & Platforms</div>
+      <div class="skill-tags">
+        <span class="tag tag-amber">MySQL</span>
+        <span class="tag tag-amber">PostgreSQL</span>
+        <span class="tag tag-amber">Business Central</span>
+        <span class="tag tag-amber">Dynamics 365</span>
+        <span class="tag tag-amber">Azure</span>
+        <span class="tag tag-amber">Power Platform</span>
+        <span class="tag tag-amber">Git</span>
+        <span class="tag tag-amber">Docker</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-title">Advanced Excel</div>
+      <div class="skill-tags">
+        <span class="tag tag-purple">Pivot Tables</span>
+        <span class="tag tag-purple">VLOOKUP</span>
+        <span class="tag tag-purple">Power Pivot</span>
+        <span class="tag tag-purple">Conditional Formatting</span>
+        <span class="tag tag-purple">Data Validation</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Where I've worked</div>
+  <h2 class="section-title">Experience</h2>
+  <p class="section-sub">Internship experience across analytics and full-stack development.</p>
+  <div class="exp-list">
+    <div class="exp-card">
+      <div class="exp-header">
+        <div class="exp-role">Data Analyst Intern</div>
+        <div class="exp-date">Feb 2026 – May 2026</div>
+      </div>
+      <div class="exp-company">BugendaiTech Pvt. Ltd · Pune, Maharashtra</div>
+      <ul class="exp-bullets">
+        <li>Built a 4-page ERP Power BI dashboard for Fecom Inc. analyzing 99K+ orders, $16M revenue across 28 countries using Dynamics 365 Business Central with star schema across 7 tables in Power Query.</li>
+        <li>Authored 6 DAX measures including Total Revenue, Cost to Customer, and Sales Growth Rate; reconciled a $165K gap between revenue and cost for stakeholder transparency.</li>
+        <li>Identified Germany as the top market at 64.4% ($8.8M) of total sales across Executive Overview, Category Analysis, Geo Insights, and Revenue Reconciliation report pages.</li>
+      </ul>
+    </div>
+    <div class="exp-card" style="border-left-color:var(--green)">
+      <div class="exp-header">
+        <div class="exp-role">Software Developer Intern (Java Full Stack)</div>
+        <div class="exp-date">Feb 2025 – Sep 2025</div>
+      </div>
+      <div class="exp-company">Kodnest Pvt. Ltd · Bengaluru, Karnataka</div>
+      <ul class="exp-bullets">
+        <li>Developed 10+ RESTful APIs and 4 backend modules using Java and Spring Boot across user, product, cart, and order CRUD modules with MySQL schemas for 6+ tables.</li>
+        <li>Managed 50+ commits across feature branches using Git and GitHub in an agile environment.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">What I've built</div>
+  <h2 class="section-title">Projects</h2>
+  <p class="section-sub">From ERP dashboards to AI-powered applications.</p>
+  <div class="projects-grid">
+    <div class="project-card" onclick="window.open('https://github.com/amanverma856','_blank')">
+      <div class="project-header">
+        <span class="project-icon">📊</span>
+        <span class="project-link">GitHub ↗</span>
+      </div>
+      <div class="project-title">Fecom Inc. ERP Power BI Dashboard</div>
+      <div class="project-desc">Transformed multi-CSV e-commerce data (99K orders, $16M revenue, 28 countries) into a 4-page stakeholder-ready dashboard. Identified $165K cost gap and Germany's 64.4% revenue dominance.</div>
+      <div class="project-tags">
+        <span class="tag tag-blue">Power BI</span>
+        <span class="tag tag-blue">DAX</span>
+        <span class="tag tag-blue">Power Query</span>
+        <span class="tag tag-amber">Business Central</span>
+      </div>
+    </div>
+    <div class="project-card" onclick="window.open('https://github.com/amanverma856/ai-learning-card-generator','_blank')">
+      <div class="project-header">
+        <span class="project-icon">🤖</span>
+        <span class="project-link">GitHub ↗</span>
+      </div>
+      <div class="project-title">AI Learning Card Generator</div>
+      <div class="project-desc">Full-stack web app that streams AI-generated learning cards in real time using WebSockets. Built for Ainstein Full Stack Intern Trial with success/failure/retry modes.</div>
+      <div class="project-tags">
+        <span class="tag tag-green">React</span>
+        <span class="tag tag-green">Node.js</span>
+        <span class="tag tag-green">WebSocket</span>
+        <span class="tag tag-amber">Groq API</span>
+      </div>
+    </div>
+    <div class="project-card" onclick="window.open('https://github.com/amanverma856','_blank')">
+      <div class="project-header">
+        <span class="project-icon">✈️</span>
+        <span class="project-link">GitHub ↗</span>
+      </div>
+      <div class="project-title">AI Travel Research Assistant</div>
+      <div class="project-desc">AI-powered travel assistant using Python and LLMs integrating Groq API for low-latency inference. Deployed on Streamlit Cloud with real-time chat interface.</div>
+      <div class="project-tags">
+        <span class="tag tag-green">Python</span>
+        <span class="tag tag-green">Streamlit</span>
+        <span class="tag tag-amber">Groq API</span>
+        <span class="tag tag-purple">LLM</span>
+      </div>
+    </div>
+    <div class="project-card" onclick="window.open('https://github.com/amanverma856','_blank')">
+      <div class="project-header">
+        <span class="project-icon">🛒</span>
+        <span class="project-link">GitHub ↗</span>
+      </div>
+      <div class="project-title">Sales Savvy — E-Commerce Platform</div>
+      <div class="project-desc">Full-stack e-commerce platform with JWT authentication, Razorpay integration, and complete order management. Built RESTful APIs with SQL JOINs and aggregate functions.</div>
+      <div class="project-tags">
+        <span class="tag tag-green">Java</span>
+        <span class="tag tag-green">Spring Boot</span>
+        <span class="tag tag-green">React.js</span>
+        <span class="tag tag-amber">MySQL</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-label">Credentials</div>
+  <h2 class="section-title">Certifications</h2>
+  <p class="section-sub">Industry-recognized certifications validating my technical skills.</p>
+  <div class="certs-grid">
+    <div class="cert-card">
+      <div class="cert-icon" style="background:#1a2d52">🏆</div>
+      <div>
+        <div class="cert-name">Power BI Data Analyst Associate</div>
+        <div class="cert-issuer">Microsoft PL-300 · May 2026</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon" style="background:#1e1535">🏆</div>
+      <div>
+        <div class="cert-name">Fabric Analytics Engineer</div>
+        <div class="cert-issuer">Microsoft DP-600 · 2026</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon" style="background:#0f2e1e">☁️</div>
+      <div>
+        <div class="cert-name">Introduction to AI & ML</div>
+        <div class="cert-issuer">Google Cloud · 2025</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon" style="background:#2e1f08">🔒</div>
+      <div>
+        <div class="cert-name">Cyber Security Virtual Internship</div>
+        <div class="cert-issuer">Cisco AICTE · 2022</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Let's connect</div>
+  <h2 class="section-title">Get in Touch</h2>
+  <p class="section-sub">Open to Data Analyst, BI Analyst, and MIS Analyst roles in Bengaluru. Open to relocation.</p>
+  <div class="contact-grid">
+    <a href="mailto:akverma25381@gmail.com" class="contact-card">
+      <span class="contact-icon">✉️</span>
+      <div>
+        <div class="contact-label">Email</div>
+        <div class="contact-val">akverma25381@gmail.com</div>
+      </div>
+    </a>
+    <a href="tel:+917979828563" class="contact-card">
+      <span class="contact-icon">📱</span>
+      <div>
+        <div class="contact-label">Phone</div>
+        <div class="contact-val">+91 7979828563</div>
+      </div>
+    </a>
+    <a href="https://www.linkedin.com/in/aman-kumar-verma-b94538257" target="_blank" class="contact-card">
+      <span class="contact-icon">💼</span>
+      <div>
+        <div class="contact-label">LinkedIn</div>
+        <div class="contact-val">aman-kumar-verma</div>
+      </div>
+    </a>
+    <a href="https://github.com/amanverma856" target="_blank" class="contact-card">
+      <span class="contact-icon">💻</span>
+      <div>
+        <div class="contact-label">GitHub</div>
+        <div class="contact-val">amanverma856</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <p>Built by Aman Kumar Verma · Bengaluru, Karnataka · Open to opportunities</p>
+</footer>
+
+</body>
+</html>
